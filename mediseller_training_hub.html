@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mediseller — Training Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0d0e0f;
+    --ink2: #3a3c40;
+    --ink3: #7a7d84;
+    --ink4: #b2b5bb;
+    --surface: #ffffff;
+    --bg: #f5f4f0;
+    --bg2: #eeede8;
+    --accent: #1538e0;
+    --accent-light: #e8ecfd;
+    --accent-mid: #4a65e8;
+    --gold: #c8943a;
+    --gold-light: #fdf3e3;
+    --green: #1a8a4a;
+    --green-light: #e3f7ec;
+    --border: rgba(0,0,0,0.08);
+    --border2: rgba(0,0,0,0.14);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.06);
+    --shadow-xl: 0 24px 64px rgba(0,0,0,0.16), 0 8px 24px rgba(0,0,0,0.08);
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'Instrument Sans', sans-serif;
+    --r: 12px;
+    --r-sm: 7px;
+    --r-xs: 4px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ========== LOGIN MODAL STYLES ========== */
+  .login-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(12px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+  }
+
+  .login-modal.hidden {
+    display: none;
+  }
+
+  .login-card {
+    background: var(--surface);
+    border-radius: 28px;
+    padding: 48px 40px;
+    text-align: center;
+    max-width: 440px;
+    width: 90%;
+    box-shadow: var(--shadow-xl);
+    animation: fadeUp 0.4s ease;
+  }
+
+  .login-logo {
+    margin-bottom: 24px;
+  }
+
+  .login-logo .logo-sq {
+    width: 56px;
+    height: 56px;
+    background: var(--accent);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+  }
+
+  .login-logo .logo-sq span {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 800;
+    color: white;
+  }
+
+  .login-logo h2 {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .login-logo p {
+    color: var(--ink3);
+    font-size: 14px;
+  }
+
+  .login-input-group {
+    margin: 28px 0 20px;
+    text-align: left;
+  }
+
+  .login-input-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink2);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .login-input-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1.5px solid var(--border2);
+    border-radius: 14px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    transition: all 0.2s;
+  }
+
+  .login-input-group input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-light);
+  }
+
+  .login-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .login-btn:hover {
+    background: #0f2db8;
+    transform: translateY(-1px);
+  }
+
+  /* ========== SIDEBAR STYLES ========== */
+  .sidebar {
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    width: 260px;
+    background: var(--ink);
+    display: flex;
+    flex-direction: column;
+    z-index: 50;
+    padding: 28px 0 24px;
+  }
+
+  .sidebar-logo {
+    padding: 0 24px 28px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .logo-mark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+
+  .logo-sq {
+    width: 34px; height: 34px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.2px;
+  }
+
+  .logo-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .sidebar-nav {
+    flex: 1;
+    padding: 20px 12px;
+    overflow-y: auto;
+  }
+
+  .nav-section-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0 12px;
+    margin-bottom: 8px;
+    margin-top: 20px;
+  }
+
+  .nav-section-label:first-child { margin-top: 0; }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .nav-item:hover { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.85); }
+
+  .nav-item.active {
+    background: rgba(21,56,224,0.5);
+    color: #fff;
+  }
+
+  .nav-item svg { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.7; }
+  .nav-item.active svg { opacity: 1; }
+
+  .sidebar-footer {
+    padding: 16px 24px 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .user-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .user-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1538e0, #4a65e8);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .user-info { flex: 1; min-width: 0; }
+
+  .user-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .user-role {
+    font-size: 10px;
+    color: rgba(255,255,255,0.35);
+    margin-top: 1px;
+  }
+
+  .logout-btn {
+    width: 100%;
+    padding: 8px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    color: rgba(255,255,255,0.5);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .logout-btn:hover {
+    background: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.8);
+  }
+
+  /* ========== MAIN CONTENT ========== */
+  .main {
+    margin-left: 260px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 36px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+
+  .page-title {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.3px;
+  }
+
+  .page-sub {
+    font-size: 12px;
+    color: var(--ink3);
+    margin-top: 3px;
+  }
+
+  .search-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    padding: 7px 12px;
+    width: 220px;
+  }
+
+  .search-bar input {
+    border: none;
+    background: none;
+    font-family: var(--font-body);
+    font-size: 13px;
+    outline: none;
+    width: 100%;
+  }
+
+  .content { padding: 32px 36px 60px; flex: 1; }
+
+  /* Stats */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .stat-card.blue::before { background: var(--accent); }
+  .stat-card.gold::before { background: var(--gold); }
+  .stat-card.green::before { background: var(--green); }
+
+  .stat-value {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -1px;
+  }
+
+  .stat-label {
+    font-size: 12.5px;
+    color: var(--ink3);
+    margin-top: 4px;
+  }
+
+  /* Video Grid */
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .video-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .video-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .video-thumb {
+    position: relative;
+    aspect-ratio: 16/9;
+    background: #0a0c10;
+  }
+
+  .video-thumb iframe {
+    width: 100%; height: 100%;
+    border: none;
+    pointer-events: none;
+  }
+
+  .thumb-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .video-card:hover .thumb-overlay { opacity: 1; }
+
+  .play-ring {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.95);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .module-ribbon {
+    position: absolute;
+    top: 10px; left: 10px;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 5px;
+  }
+
+  .ribbon-blue { background: var(--accent); color: #fff; }
+  .ribbon-gold { background: var(--gold); color: #fff; }
+
+  .video-body { padding: 14px 16px; }
+
+  .video-title {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .video-tags {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .vtag {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--bg2);
+    color: var(--ink3);
+  }
+
+  .video-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--ink3);
+  }
+
+  .watched-badge {
+    background: var(--green);
+    color: white;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 12px;
+  }
+
+  /* Progress */
+  .progress-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 22px 24px;
+    margin-bottom: 32px;
+  }
+
+  .progress-bar-wrap {
+    height: 6px;
+    background: var(--bg2);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-mid));
+    width: 0%;
+    transition: width 0.5s;
+  }
+
+  /* Modal */
+  .modal-bg {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(4px);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+
+  .modal-bg.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--surface);
+    border-radius: 20px;
+    width: 90%;
+    max-width: 900px;
+    overflow: hidden;
+  }
+
+  .modal-header {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .modal-video { aspect-ratio: 16/9; background: #000; }
+  .modal-video iframe { width: 100%; height: 100%; border: none; }
+
+  .modal-footer {
+    padding: 14px 22px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .filter-pills {
+    display: flex;
+    gap: 8px;
+  }
+
+  .filter-pill {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    border: 1px solid var(--border2);
+    background: var(--surface);
+  }
+
+  .filter-pill.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 1000px) {
+    .video-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 768px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; }
+    .video-grid { grid-template-columns: 1fr; }
+  }
+
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<!-- LOGIN MODAL -->
+<div id="loginModal" class="login-modal">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-sq"><span>MS</span></div>
+      <h2>Mediseller Training Hub</h2>
+      <p>Welcome to the learning portal</p>
+    </div>
+    <div class="login-input-group">
+      <label>Your Full Name</label>
+      <input type="text" id="loginNameInput" placeholder="e.g., Sarthak Gupta" autocomplete="off">
+    </div>
+    <button class="login-btn" onclick="handleLogin()">Enter Dashboard →</button>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">
+      <div class="logo-sq">MS</div>
+      <span class="logo-text">Mediseller</span>
+    </div>
+    <div class="logo-sub">Training Portal</div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Navigation</div>
+    <div class="nav-item active">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Dashboard
+    </div>
+    <div class="nav-section-label">Modules</div>
+    <div class="nav-item">📋 Accounts & Billing</div>
+    <div class="nav-item">📦 Export Invoicing</div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="user-avatar" id="sidebarAvatar">👤</div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarUserName">Guest</div>
+        <div class="user-role">Trainee</div>
+      </div>
+    </div>
+    <button class="logout-btn" onclick="handleLogout()">🚪 Logout</button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <header class="topbar">
+    <div>
+      <div class="page-title">Training Hub</div>
+      <div class="page-sub" id="currentDate"></div>
+    </div>
+    <div class="search-bar">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Search videos..." id="searchInput" onkeyup="filterVideos()">
+    </div>
+  </header>
+
+  <main class="content">
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card blue">
+        <div class="stat-value" id="totalVideos">0</div>
+        <div class="stat-label">Total Videos</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-value" id="watchedCount">0</div>
+        <div class="stat-label">Watched</div>
+      </div>
+      <div class="stat-card gold">
+        <div class="stat-value" id="progressPercent">0%</div>
+        <div class="stat-label">Progress</div>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-section">
+      <div><strong>Your Learning Progress</strong></div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill"></div></div>
+      <div id="progressText" style="font-size:13px; color:var(--ink3)"></div>
+    </div>
+
+    <!-- Filter -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+      <h2>📺 Training Videos</h2>
+      <div class="filter-pills">
+        <button class="filter-pill active" onclick="setModuleFilter('all')">All</button>
+        <button class="filter-pill" onclick="setModuleFilter('accounts')">Accounts</button>
+        <button class="filter-pill" onclick="setModuleFilter('export')">Export</button>
+      </div>
+    </div>
+
+    <!-- Video Grid -->
+    <div class="video-grid" id="videoGrid"></div>
+  </main>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="videoModal" onclick="closeModalOnBackdrop(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">Video Title</h3>
+      <button onclick="closeModal()" style="background:none; border:none; font-size:24px; cursor:pointer;">✕</button>
+    </div>
+    <div class="modal-video"><iframe id="modalIframe" src="" allowfullscreen></iframe></div>
+    <div class="modal-footer">
+      <div><span id="modalTags"></span></div>
+      <button class="btn-primary" id="markWatchedBtn" onclick="markCurrentVideoWatched()">✓ Mark as Watched</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// =====================================================
+// 🔥 YAHAN APNA GOOGLE SHEETS WEB APP URL DAALO 🔥
+// =====================================================
+const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbzfvK4HZ6Fu5tS7nRXBkjVCZLZXgT63_t9OWwuiMbNnWhYKCp3iaNftqwRzO_4xXLVC/exec";
+
+// Video Data
+const videos = [
+  { id: 1, title: "Uploading Purchase Bills", module: "accounts", moduleName: "Accounts & Billing", embed: "https://www.loom.com/embed/252f8865cff94781854d6124dd8ef671", link: "https://www.loom.com/share/252f8865cff94781854d6124dd8ef671", tags: ["Tally", "Purchase"] },
+  { id: 2, title: "Making Export Invoices — Part 1", module: "export", moduleName: "Export Invoicing", embed: "https://www.loom.com/embed/406394177ea14a31bf7fad44b247a1ab", link: "https://www.loom.com/share/406394177ea14a31bf7fad44b247a1ab", tags: ["Invoice", "Export"] },
+  { id: 3, title: "Making Export Invoices — Part 2", module: "export", moduleName: "Export Invoicing", embed: "https://www.loom.com/embed/5cb7d9988fcb43d6a33ab168c8868bf0", link: "https://www.loom.com/share/5cb7d9988fcb43d6a33ab168c8868bf0", tags: ["Invoice", "Export"] },
+  { id: 4, title: "Export Documentation Guide", module: "export", moduleName: "Export Invoicing", embed: null, link: null, tags: ["Docs", "Export"] },
+  { id: 5, title: "GST & Tax Compliance", module: "accounts", moduleName: "Accounts & Billing", embed: null, link: null, tags: ["GST", "Tax"] }
+];
+
+// Global variables
+let currentUser = null;
+let watchedVideos = [];
+let currentVideoId = null;
+let currentFilter = "all";
+
+// ========== LOGIN / AUTH ==========
+async function handleLogin() {
+  const nameInput = document.getElementById("loginNameInput");
+  const userName = nameInput.value.trim();
+  
+  if (!userName) {
+    alert("Please enter your name to continue");
+    return;
+  }
+  
+  // Generate unique user ID
+  const userId = "user_" + Date.now() + "_" + Math.random().toString(36).substr(2, 6);
+  
+  currentUser = {
+    id: userId,
+    name: userName,
+    loginTime: new Date().toISOString()
+  };
+  
+  // Save to localStorage
+  localStorage.setItem("ms_current_user", JSON.stringify(currentUser));
+  
+  // Load user's watched videos
+  loadUserWatchedVideos();
+  
+  // Log login event to Google Sheet
+  await logEventToSheet("login", null, null);
+  
+  // Hide modal and show dashboard
+  document.getElementById("loginModal").classList.add("hidden");
+  document.getElementById("sidebar").style.display = "flex";
+  
+  // Update UI with user name
+  document.getElementById("sidebarUserName").textContent = userName;
+  document.getElementById("sidebarAvatar").textContent = userName.charAt(0).toUpperCase();
+  
+  // Render dashboard
+  renderDashboard();
+  updateStats();
+}
+
+function loadUserWatchedVideos() {
+  const saved = localStorage.getItem(`ms_watched_${currentUser.id}`);
+  if (saved) {
+    watchedVideos = JSON.parse(saved);
+  } else {
+    watchedVideos = [];
+  }
+}
+
+function saveUserWatchedVideos() {
+  localStorage.setItem(`ms_watched_${currentUser.id}`, JSON.stringify(watchedVideos));
+}
+
+function handleLogout() {
+  localStorage.removeItem("ms_current_user");
+  currentUser = null;
+  watchedVideos = [];
+  document.getElementById("loginModal").classList.remove("hidden");
+  document.getElementById("sidebar").style.display = "none";
+}
+
+function checkExistingLogin() {
+  const saved = localStorage.getItem("ms_current_user");
+  if (saved) {
+    currentUser = JSON.parse(saved);
+    loadUserWatchedVideos();
+    document.getElementById("loginModal").classList.add("hidden");
+    document.getElementById("sidebarUserName").textContent = currentUser.name;
+    document.getElementById("sidebarAvatar").textContent = currentUser.name.charAt(0).toUpperCase();
+    renderDashboard();
+    updateStats();
+  }
+}
+
+// ========== GOOGLE SHEET LOGGING ==========
+async function logEventToSheet(eventType, videoId, videoTitle) {
+  if (!currentUser) return;
+  
+  const video = videoId ? videos.find(v => v.id === videoId) : null;
+  
+  const data = {
+    userId: currentUser.id,
+    userName: currentUser.name,
+    eventType: eventType,  // "login", "video_watched"
+    videoId: videoId || "",
+    module: video ? video.moduleName : "",
+    videoTitle: videoTitle || (video ? video.title : ""),
+    status: eventType === "video_watched" ? "completed" : "success"
+  };
+  
+  try {
+    await fetch(GOOGLE_SHEET_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+    console.log(`✅ Logged: ${eventType} for user ${currentUser.name}`);
+  } catch (error) {
+    console.error("❌ Failed to log to sheet:", error);
+  }
+}
+
+// ========== VIDEO WATCHED FUNCTION ==========
+async function markVideoAsWatched(videoId, videoTitle, moduleName) {
+  if (watchedVideos.includes(videoId)) {
+    alert("You've already watched this video!");
+    return false;
+  }
+  
+  // Add to local storage
+  watchedVideos.push(videoId);
+  saveUserWatchedVideos();
+  
+  // Log to Google Sheet
+  await logEventToSheet("video_watched", videoId, videoTitle);
+  
+  // Update UI
+  renderDashboard();
+  updateStats();
+  
+  return true;
+}
+
+// ========== MODAL FUNCTIONS ==========
+function openModal(videoId) {
+  const video = videos.find(v => v.id === videoId);
+  if (!video || !video.embed) {
+    alert("This video is not yet available. Please check back later.");
+    return;
+  }
+  
+  currentVideoId = videoId;
+  document.getElementById("modalTitle").textContent = video.title;
+  document.getElementById("modalIframe").src = video.embed + "?autoplay=1";
+  document.getElementById("modalTags").innerHTML = video.tags.map(t => `<span class="vtag">${t}</span>`).join("");
+  document.getElementById("videoModal").classList.add("open");
+}
+
+function closeModal() {
+  document.getElementById("videoModal").classList.remove("open");
+  document.getElementById("modalIframe").src = "";
+  currentVideoId = null;
+}
+
+function closeModalOnBackdrop(event) {
+  if (event.target === document.getElementById("videoModal")) {
+    closeModal();
+  }
+}
+
+async function markCurrentVideoWatched() {
+  if (!currentVideoId) return;
+  const video = videos.find(v => v.id === currentVideoId);
+  if (video && video.embed) {
+    const success = await markVideoAsWatched(currentVideoId, video.title, video.moduleName);
+    if (success) {
+      closeModal();
+    }
+  }
+}
+
+// ========== RENDER FUNCTIONS ==========
+function renderDashboard() {
+  const grid = document.getElementById("videoGrid");
+  let filteredVideos = videos;
+  
+  if (currentFilter !== "all") {
+    filteredVideos = videos.filter(v => v.module === currentFilter);
+  }
+  
+  grid.innerHTML = filteredVideos.map(video => {
+    const isWatched = watchedVideos.includes(video.id);
+    const hasEmbed = video.embed && video.embed.length > 0;
+    
+    return `
+      <div class="video-card" onclick="${hasEmbed ? `openModal(${video.id})` : ''}" style="${!hasEmbed ? 'opacity:0.7; cursor:not-allowed;' : ''}">
+        <div class="video-thumb">
+          ${hasEmbed ? `
+            <iframe src="${video.embed}?autoplay=0&hideEmbedTopBar=true" frameborder="0"></iframe>
+            <div class="thumb-overlay"><div class="play-ring">▶</div></div>
+            <div class="module-ribbon ${video.module === 'accounts' ? 'ribbon-blue' : 'ribbon-gold'}">${video.moduleName}</div>
+          ` : `
+            <div style="display:flex; align-items:center; justify-content:center; height:100%; background:#f0f0f0; color:#999;">🎬 Coming Soon</div>
+          `}
+        </div>
+        <div class="video-body">
+          <div class="video-title">${video.title}</div>
+          <div class="video-tags">${video.tags.map(t => `<span class="vtag">${t}</span>`).join('')}</div>
+          <div class="video-footer">
+            <span>${hasEmbed ? '📹 Loom' : '⏳ Coming soon'}</span>
+            ${isWatched ? '<span class="watched-badge">✓ Watched</span>' : '<span>⏱️ 5 min</span>'}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function updateStats() {
+  const total = videos.filter(v => v.embed && v.embed.length > 0).length;
+  const watched = watchedVideos.filter(id => {
+    const v = videos.find(vid => vid.id === id);
+    return v && v.embed;
+  }).length;
+  const percent = total > 0 ? Math.round((watched / total) * 100) : 0;
+  
+  document.getElementById("totalVideos").textContent = total;
+  document.getElementById("watchedCount").textContent = watched;
+  document.getElementById("progressPercent").textContent = percent + "%";
+  document.getElementById("progressFill").style.width = percent + "%";
+  document.getElementById("progressText").textContent = `You've completed ${watched} out of ${total} videos (${percent}%)`;
+}
+
+function filterVideos() {
+  const searchTerm = document.getElementById("searchInput").value.toLowerCase();
+  const grid = document.getElementById("videoGrid");
+  let filteredVideos = videos.filter(v => v.module === currentFilter || currentFilter === "all");
+  
+  if (searchTerm) {
+    filteredVideos = filteredVideos.filter(v => 
+      v.title.toLowerCase().includes(searchTerm) || 
+      v.tags.some(t => t.toLowerCase().includes(searchTerm))
+    );
+  }
+  
+  grid.innerHTML = filteredVideos.map(video => {
+    const isWatched = watchedVideos.includes(video.id);
+    const hasEmbed = video.embed && video.embed.length > 0;
+    
+    return `
+      <div class="video-card" onclick="${hasEmbed ? `openModal(${video.id})` : ''}" style="${!hasEmbed ? 'opacity:0.7; cursor:not-allowed;' : ''}">
+        <div class="video-thumb">
+          ${hasEmbed ? `
+            <iframe src="${video.embed}?autoplay=0&hideEmbedTopBar=true" frameborder="0"></iframe>
+            <div class="thumb-overlay"><div class="play-ring">▶</div></div>
+            <div class="module-ribbon ${video.module === 'accounts' ? 'ribbon-blue' : 'ribbon-gold'}">${video.moduleName}</div>
+          ` : `
+            <div style="display:flex; align-items:center; justify-content:center; height:100%; background:#f0f0f0; color:#999;">🎬 Coming Soon</div>
+          `}
+        </div>
+        <div class="video-body">
+          <div class="video-title">${video.title}</div>
+          <div class="video-tags">${video.tags.map(t => `<span class="vtag">${t}</span>`).join('')}</div>
+          <div class="video-footer">
+            <span>${hasEmbed ? '📹 Loom' : '⏳ Coming soon'}</span>
+            ${isWatched ? '<span class="watched-badge">✓ Watched</span>' : '<span>⏱️ 5 min</span>'}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function setModuleFilter(module) {
+  currentFilter = module;
+  document.querySelectorAll('.filter-pill').forEach(btn => btn.classList.remove('active'));
+  event.target.classList.add('active');
+  renderDashboard();
+}
+
+// Set current date
+function setCurrentDate() {
+  const date = new Date();
+  const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  document.getElementById("currentDate").textContent = date.toLocaleDateString('en-US', options);
+}
+
+// Initialize
+document.addEventListener("DOMContentLoaded", () => {
+  setCurrentDate();
+  checkExistingLogin();
+});
+</script>
+</body>
+</html>
